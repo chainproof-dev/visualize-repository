@@ -1,0 +1,37 @@
+name = "repo-visualizer-api"
+main = "src/index.ts"
+compatibility_date = "2024-05-29"
+compatibility_flags = ["nodejs_compat"]
+
+[placement]
+mode = "smart"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "repo-visualizer-db"
+database_id = "f3316c15-3b26-4d9f-9839-6635d3a2075b"
+
+# R2 Bucket
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "repo-visualizer-data"
+
+# KV Namespace (cache)
+[[kv_namespaces]]
+binding = "CACHE"
+id = "69df0fbeb1f74ccab8ed27b939a67110"
+
+# Durable Objects
+[durable_objects]
+bindings = [
+  { name = "REPO_PROCESSOR", class_name = "RepoProcessor" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RepoProcessor"]
+
+[vars]
+ENVIRONMENT = "production"
+FRONTEND_URL = "https://repo-viz.pages.dev"

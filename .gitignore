@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.output/
+.next/
+.wrangler/
+.dev.vars
+*.local
+.env
+.env.*
+!.env.example

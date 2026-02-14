@@ -1,0 +1,37 @@
+{
+    "name": "@repo-viz/web",
+    "version": "0.0.1",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "typecheck": "tsc --noEmit",
+        "pages:build": "npx @cloudflare/next-on-pages",
+        "pages:preview": "npx wrangler pages dev .vercel/output/static --compatibility-flag=nodejs_compat",
+        "pages:deploy": "npx wrangler pages deploy out --project-name=repo-viz"
+    },
+    "dependencies": {
+        "@repo-viz/core-types": "workspace:*",
+        "@tanstack/react-query": "^5.51.0",
+        "framer-motion": "^11.2.0",
+        "lucide-react": "^0.395.0",
+        "next": "^14.2.0",
+        "react": "^18.3.0",
+        "react-dom": "^18.3.0",
+        "three": "^0.165.0",
+        "@react-three/fiber": "^8.16.0",
+        "@react-three/drei": "^9.106.0"
+    },
+    "devDependencies": {
+        "@cloudflare/next-on-pages": "^1.12.0",
+        "@types/node": "^20.14.0",
+        "@types/react": "^18.3.0",
+        "@types/react-dom": "^18.3.0",
+        "@types/three": "^0.165.0",
+        "autoprefixer": "^10.4.19",
+        "postcss": "^8.4.38",
+        "tailwindcss": "^3.4.4",
+        "typescript": "^5.4.0"
+    }
+}
